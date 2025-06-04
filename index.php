@@ -243,10 +243,12 @@ if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
         // Delete task
         function deleteTask(id) {
             if (confirm("Vazifani o'chirishni xohlaysizmi?")) {
+                const formData = new FormData();
+                formData.append('id', id);
+
                 fetch("delete_task.php", {
                     method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ id })
+                    body: formData
                 })
                     .then(res => res.json())
                     .then(data => {
@@ -255,7 +257,8 @@ if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
                         } else {
                             alert("Xatolik yuz berdi!");
                         }
-                    });
+                    })
+                    .catch(() => alert("Tarmoq yoki server bilan muammo yuz berdi!"));
             }
         }
 
