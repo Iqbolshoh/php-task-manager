@@ -4,13 +4,10 @@
  * ======================================================
  */
 
--- 1. Avvalgi mavjud database bo‘lsa, uni o‘chirish
-DROP DATABASE IF EXISTS task_manager_db;
+-- 1. Database mavjud bo‘lmasa, uni yaratish
+CREATE DATABASE IF NOT EXISTS task_manager_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
--- 2. Yangi database yaratish
-CREATE DATABASE task_manager_db;
-
--- 3. Yaratilgan database'ni aktivlashtirish
+-- 2. Database'ni aktivlashtirish
 USE task_manager_db;
 
 -- Foydalanuvchilar jadvali: foydalanuvchi ma'lumotlari saqlanadi
