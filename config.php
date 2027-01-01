@@ -1,7 +1,7 @@
 <?php
 define("DB_SERVER", "localhost");
 define("DB_USERNAME", "root");
-define("DB_PASSWORD", value: "");
+define("DB_PASSWORD", "");
 define("DB_NAME", "task_manager_db");
 
 class Database
@@ -10,11 +10,18 @@ class Database
 
     public function __construct()
     {
-        $this->conn = new mysqli(DB_SERVER, DB_USERNAME, DB_PASSWORD, DB_NAME);
+        mysqli_report(MYSQLI_REPORT_OFF);
+        $this->conn = @new mysqli(DB_SERVER, DB_USERNAME, DB_PASSWORD, DB_NAME);
 
         if ($this->conn->connect_error) {
-            die("Database connection error: " . $this->conn->connect_error);
+            // Log the real reason, never show it to the visitor.
+            error_log("Database connection error: " . $this->conn->connect_error);
+            $this->conn = null;
+            http_response_code(500);
+            exit("Database connection error.");
         }
+
+        $this->conn->set_charset("utf8mb4");
     }
 
     public function __destruct()
@@ -29,7 +36,8 @@ class Database
         $result = $this->conn->prepare($sql);
 
         if (!$result) {
-            return "SQL error: " . $this->conn->error;
+            error_log("SQL error: " . $this->conn->error);
+            return false;
         }
 
         if ($params) {
@@ -37,7 +45,8 @@ class Database
         }
 
         if (!$result->execute()) {
-            return "Execution error: " . $result->error;
+            error_log("Execution error: " . $result->error);
+            return false;
         }
 
         return $result;
@@ -48,8 +57,8 @@ class Database
         $sql = "SELECT $columns FROM $table" . ($condition ? " WHERE $condition" : "");
         $result = $this->executeQuery($sql, $params, $types);
 
-        if (is_string($result)) {
-            return $result;
+        if ($result === false) {
+            return false;
         }
 
         return $result->get_result()->fetch_all(MYSQLI_ASSOC);
@@ -63,8 +72,8 @@ class Database
         $types = str_repeat('s', count($data));
 
         $result = $this->executeQuery($sql, array_values($data), $types);
-        if (is_string($result)) {
-            return $result;
+        if ($result === false) {
+            return false;
         }
 
         return $this->conn->insert_id;
@@ -79,8 +88,8 @@ class Database
         $types = str_repeat('s', count($data)) . $types;
 
         $result = $this->executeQuery($sql, array_merge(array_values($data), $params), $types);
-        if (is_string($result)) {
-            return $result;
+        if ($result === false) {
+            return false;
         }
 
         return $this->conn->affected_rows;
@@ -91,8 +100,8 @@ class Database
         $sql = "DELETE FROM $table" . ($condition ? " WHERE $condition" : "");
 
         $result = $this->executeQuery($sql, $params, $types);
-        if (is_string($result)) {
-            return $result;
+        if ($result === false) {
+            return false;
         }
 
         return $this->conn->affected_rows;

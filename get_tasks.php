@@ -1,15 +1,20 @@
 <?php
-session_start();
+require __DIR__ . '/api.php';
 
-if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
-    header('Location: ./login/');
-    exit;
+$userId = require_login();
+
+$db = new Database();
+// Open tasks first, then by nearest deadline (tasks without one last), newest first.
+$tasks = $db->select(
+    'tasks',
+    'id, title, description, deadline, is_completed, created_at',
+    'user_id = ? ORDER BY is_completed, deadline IS NULL, deadline, id DESC',
+    [$userId],
+    'i'
+);
+
+if ($tasks === false) {
+    json_response(['success' => false, 'message' => 'Vazifalarni yuklab bölmadi.'], 500);
 }
 
-include "./config.php";
-$db = new Database();
-
-$tasks = $db->select('tasks', '*', 'user_id = ?', [$_SESSION['user']['id']], 'i');
-
-header('Content-Type: application/json');
-echo json_encode($tasks);
+json_response(['success' => true, 'tasks' => $tasks]);

@@ -1,12 +1,12 @@
 <?php
-session_start();
+session_start(['cookie_httponly' => true, 'cookie_samesite' => 'Lax']);
 
 if (isset($_SESSION['loggedin']) && $_SESSION['loggedin'] === true) {
     header('Location: ../');
     exit;
 }
 
-include "../config.php";
+require_once "../config.php";
 $db = new Database();
 
 if ($_SERVER['REQUEST_METHOD'] === "POST") {
@@ -32,7 +32,8 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
         $hashedPassword = $user[0]['password'];
 
         if (password_verify($password, $hashedPassword)) {
-            $_SESSION['loggedin'] = true;
+            session_regenerate_id(true);
+        $_SESSION['loggedin'] = true;
             $_SESSION['user'] = [
                 'id' => $id,
                 'name' => $name,
@@ -65,7 +66,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
 
 <head>
     <meta charset="UTF-8" />
@@ -149,7 +150,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
                             showConfirmButton: false,
                             timer: 1500
                         }).then(() => {
-                            window.location.href = './';
+                            window.location.href = '../';
                         });
                     } else {
                         Swal.fire({
