@@ -1,16 +1,16 @@
 /* 
  * ======================================================
- *                    DATABASE YARATIŞ                  
+ *                   DATABASE SETUP
  * ======================================================
  */
 
--- 1. Database mavjud bölmasa, uni yaratiş
+-- 1. Create the database if it does not exist yet
 CREATE DATABASE IF NOT EXISTS task_manager_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
--- 2. Database'ni aktivlaştiriş
+-- 2. Switch to the database
 USE task_manager_db;
 
--- Foydalanuvçilar jadvali: foydalanuvçi ma'lumotlari saqlanadi
+-- Users table: account details
 CREATE TABLE users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
@@ -20,6 +20,7 @@ CREATE TABLE users (
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
 
+-- Tasks table: every task belongs to one user
 CREATE TABLE tasks (
     id INT AUTO_INCREMENT PRIMARY KEY,
     user_id INT NOT NULL,
@@ -32,6 +33,7 @@ CREATE TABLE tasks (
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
+-- Sample data
 INSERT INTO users (name, username, password)
 VALUES 
 ('Iqbolshoh Ilhomjonov', 'iqbolshoh', '$2y$10$gIKUrsLRB.U7ee9Fv9nib.di2NgMYvAeqqWGoB5aFXpHoxIv/igkW'),
