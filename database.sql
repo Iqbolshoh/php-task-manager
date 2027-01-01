@@ -1,16 +1,16 @@
 /* 
  * ======================================================
- *                    DATABASE YARATISH                  
+ *                    DATABASE YARATIŞ                  
  * ======================================================
  */
 
--- 1. Database mavjud bo‘lmasa, uni yaratish
+-- 1. Database mavjud bölmasa, uni yaratiş
 CREATE DATABASE IF NOT EXISTS task_manager_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
--- 2. Database'ni aktivlashtirish
+-- 2. Database'ni aktivlaştiriş
 USE task_manager_db;
 
--- Foydalanuvchilar jadvali: foydalanuvchi ma'lumotlari saqlanadi
+-- Foydalanuvçilar jadvali: foydalanuvçi ma'lumotlari saqlanadi
 CREATE TABLE users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
@@ -41,10 +41,10 @@ VALUES
 
 INSERT INTO tasks (user_id, title, description, deadline)
 VALUES 
-(1, 'Laravel loyihasini yakunlash', 'Admin panel va front interfeys tugallansin', '2025-06-10 18:00:00'),
-(1, 'GitHub portfolio tozalash', 'Keraksiz repolarni o‘chirish, yangi readme yozish', '2025-06-07 23:59:59'),
-(2, 'O‘quvchilarga dars tayyorlash', 'C++ array va string bo‘yicha misollar', '2025-06-08 10:00:00'),
-(2, 'Frontend loyihani review qilish', 'Bootstrap layout to‘g‘riligini tekshirish', '2025-06-09 14:00:00'),
-(3, 'Telegram botni sozlash', 'Webhooklar va inline keyboard tekshirish', '2025-06-11 20:00:00'),
-(4, 'Marketing reja tayyorlash', 'Instagram reklama strategiyasi yozish', '2025-06-07 12:00:00'),
-(4, 'Blog yozuvi tayyorlash', 'Laravel 12 ning yangi xususiyatlari haqida', '2025-06-10 17:00:00');
+(1, 'Laravel loyihasini yakunlaş', 'Admin panel va front interfeys tugallansin', '2025-06-10 18:00:00'),
+(1, 'GitHub portfolio tozalaş', 'Keraksiz repolarni öçiriş, yangi readme yoziş', '2025-06-07 23:59:59'),
+(2, 'Öquvçilarga dars tayyorlaş', 'C++ array va string böyiça misollar', '2025-06-08 10:00:00'),
+(2, 'Frontend loyihani review qiliş', 'Bootstrap layout töğriligini tekşiriş', '2025-06-09 14:00:00'),
+(3, 'Telegram botni sozlaş', 'Webhooklar va inline keyboard tekşiriş', '2025-06-11 20:00:00'),
+(4, 'Marketing reja tayyorlaş', 'Instagram reklama strategiyasi yoziş', '2025-06-07 12:00:00'),
+(4, 'Blog yozuvi tayyorlaş', 'Laravel 12 ning yangi xususiyatlari haqida', '2025-06-10 17:00:00');
