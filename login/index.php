@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
         echo json_encode([
             'success' => false,
             'title' => '⚠️ Diqqat!',
-            'message' => "Iltimos, login va parol maydonlarini to‘ldiring!"
+            'message' => "Iltimos, login va parol maydonlarini töldiring!"
         ]);
         exit;
     }
@@ -49,15 +49,15 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
             echo json_encode([
                 'success' => false,
                 'title' => '❌ Xato parol!',
-                'message' => 'Noto‘g‘ri parol, qayta urinib ko‘ring.'
+                'message' => 'Notöğri parol, qayta urinib köring.'
             ]);
             exit;
         }
     } else {
         echo json_encode([
             'success' => false,
-            'title' => '❌ Foydalanuvchi topilmadi!',
-            'message' => "Bunday foydalanuvchi topilmadi."
+            'title' => '❌ Foydalanuvçi topilmadi!',
+            'message' => "Bunday foydalanuvçi topilmadi."
         ]);
         exit;
     }
@@ -163,7 +163,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
                     Swal.fire({
                         icon: 'error',
                         title: '❌ Tarmoq xatosi',
-                        text: 'Server bilan bog‘lanishda muammo yuz berdi.'
+                        text: 'Server bilan boğlanişda muammo yuz berdi.'
                     });
                     console.error('Fetch error:', error);
                 });

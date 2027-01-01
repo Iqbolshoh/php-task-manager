@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         echo json_encode([
             'success' => false,
             'title' => '⚠️ Diqqat!',
-            'message' => "Iltimos, barcha maydonlarni to‘ldiring!"
+            'message' => "Iltimos, barça maydonlarni töldiring!"
         ]);
         exit;
     }
@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         echo json_encode([
             'success' => false,
             'title' => '❌ Parollar mos emas!',
-            'message' => "Parollar bir xil bo‘lishi kerak!"
+            'message' => "Parollar bir xil bölişi kerak!"
         ]);
         exit;
     }
@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         echo json_encode([
             'success' => false,
             'title' => '❌ Username band!',
-            'message' => "Bu username allaqachon mavjud, boshqa tanlang!"
+            'message' => "Bu username allaqachon mavjud, boşqa tanlang!"
         ]);
         exit;
     }
@@ -64,14 +64,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         echo json_encode([
             'success' => true,
             'title' => '✅ Muvaffaqiyat!',
-            'message' => "Ro'yxatdan o'tdingiz!",
+            'message' => "Röyxatdan ötdingiz!",
         ]);
         exit;
     } else {
         echo json_encode([
             'success' => false,
             'title' => '❌ Xatolik yuz berdi!',
-            'message' => "Ma'lumotlar bazasiga yozishda muammo."
+            'message' => "Ma'lumotlar bazasiga yozişda muammo."
         ]);
         exit;
     }
@@ -203,7 +203,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     Swal.fire({
                         icon: 'error',
                         title: '❌ Tarmoq xatosi',
-                        text: 'Server bilan bog‘lanishda muammo yuz berdi.'
+                        text: 'Server bilan boğlanişda muammo yuz berdi.'
                     });
                     console.error('Fetch error:', error);
                 });
