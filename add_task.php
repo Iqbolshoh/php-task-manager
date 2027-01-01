@@ -1,29 +1,19 @@
 <?php
-session_start();
+require __DIR__ . '/api.php';
 
-if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
-    header('Location: ./login/');
-    exit;
+$userId = require_login();
+require_post();
+
+[$fields, $error] = task_fields(request_data());
+if ($error) {
+    json_response(['success' => false, 'message' => $error], 422);
 }
 
-include "./config.php";
 $db = new Database();
+$id = $db->insert('tasks', ['user_id' => $userId] + $fields);
 
-$title = $_POST['title'] ?? '';
-$description = $_POST['description'] ?? '';
-$deadline = $_POST['deadline'] ?? '';
-
-if (empty($title) || empty($description) || empty($deadline)) {
-    echo json_encode(['success' => false, 'message' => 'All fields are required.']);
-    exit;
+if ($id === false) {
+    json_response(['success' => false, 'message' => 'Vazifani saqlab bölmadi.'], 500);
 }
 
-$inserted = $db->insert('tasks', ['user_id' => $_SESSION['user']['id'], 'title' => $title, 'description' => $description, 'deadline' => $deadline]);
-
-if ($inserted) {
-    echo json_encode(['success' => true, 'message' => 'Task added successfully.']);
-    exit;
-} else {
-    echo json_encode(['success' => false, 'message' => 'Failed to add task.']);
-    exit;
-}
+json_response(['success' => true, 'message' => 'Vazifa qöşildi.', 'id' => $id], 201);

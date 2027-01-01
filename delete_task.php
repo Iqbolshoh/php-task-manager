@@ -1,21 +1,17 @@
 <?php
-session_start();
+require __DIR__ . '/api.php';
 
-if (!isset($_SESSION['loggedin']) || $_SESSION['loggedin'] !== true) {
-    header('Location: ./login/');
-    exit;
+$userId = require_login();
+require_post();
+
+$id = valid_id(request_data()['id'] ?? null);
+$deleted = $id === null ? 0 : (new Database())->delete('tasks', 'id = ? AND user_id = ?', [$id, $userId], 'ii');
+
+if ($deleted === false) {
+    json_response(['success' => false, 'message' => 'Vazifani öçirib bölmadi.'], 500);
+}
+if ($deleted === 0) {
+    json_response(['success' => false, 'message' => 'Vazifa topilmadi.'], 404);
 }
 
-include "./config.php";
-$db = new Database();
-
-$task_id = $_POST['id'] ?? null;
-$deleted = $db->delete('tasks', 'user_id = ? and id = ?', [$_SESSION['user']['id'], $task_id], 'ii');
-
-if ($deleted) {
-    echo json_encode(['success' => true, 'message' => 'Task added successfully.']);
-    exit;
-} else {
-    echo json_encode(['success' => false, 'message' => 'Failed to add task.']);
-    exit;
-}
+json_response(['success' => true, 'message' => 'Vazifa öçirildi.']);

@@ -8,9 +8,9 @@
 
 > ✅ A small personal to-do app in plain PHP and MySQL. Sign up, log in and keep your own list of tasks with a title, a note and a deadline. Every user sees only their own tasks.
 
-The pages are plain PHP files with Bootstrap 5. The task board loads and saves tasks with `fetch()` calls to small JSON endpoints (`get_tasks.php`, `add_task.php`, `delete_task.php`), and the login and sign-up forms answer with SweetAlert2 dialogs. The interface text is in Uzbek.
+The pages are plain PHP files with Bootstrap 5. The task board loads and saves tasks with `fetch()` calls to small JSON endpoints (`get_tasks.php`, `add_task.php`, `update_task.php`, `toggle_task.php`, `delete_task.php`), and the login and sign-up forms answer with SweetAlert2 dialogs. The interface text is in Uzbek.
 
-![Task board](./screenshots/desktop-12-task-added.webp)
+![Task board](./screenshots/desktop-15-task-done.webp)
 
 ## 📑 Table of Contents
 
@@ -20,7 +20,6 @@ The pages are plain PHP files with Bootstrap 5. The task board loads and saves t
 - [🚀 Getting Started](#-getting-started)
 - [🔌 Endpoints](#-endpoints)
 - [🗄 Database](#-database)
-- [⚠️ Known Issues](#️-known-issues)
 - [🗂 Structure](#-structure)
 - [🛠 Tech Stack](#-tech-stack)
 - [🤝 Contributing](#-contributing)
@@ -30,13 +29,15 @@ The pages are plain PHP files with Bootstrap 5. The task board loads and saves t
 ## ✨ Features
 
 - 🔐 **Accounts** — sign up with full name, username and password; passwords are stored with `password_hash()` and checked with `password_verify()`.
-- 🚪 **Sessions** — every task page and endpoint checks the session and sends guests to the login page; logout clears the session.
-- 🧾 **Clear form feedback** — empty fields, wrong password, unknown user, mismatched passwords and a taken username each get their own dialog.
-- 📋 **Personal task board** — tasks appear as cards with a deadline, a note and an "in progress" / "done" badge; only the signed-in user's rows are read.
-- ➕ **Add tasks** — a floating **+** button opens a modal with title, note and date; the board reloads without a page refresh.
-- 🗑 **Delete tasks** — after a confirm prompt; the delete query is scoped to the current user, so nobody can delete someone else's task by id.
-- 🛡 **Prepared statements** — all queries go through one small `Database` class built on `mysqli` prepared statements.
-- 📱 **Responsive** — Bootstrap grid: three columns on desktop, one on phones.
+- 🚪 **Sessions** — pages send guests to the login page, JSON endpoints answer `401`; the session id is renewed on login and the cookie is `HttpOnly` + `SameSite=Lax`. A **Çiqiş** button logs you out.
+- 🧾 **Clear form feedback** — empty fields, wrong password, unknown user, mismatched passwords, a taken or invalid username (3–50 of `a–z 0–9 _`) and a short password (under 6) each get their own dialog.
+- 📋 **Personal task board** — cards with deadline, note and an "in progress" / "done" badge; open tasks first, nearest deadline first.
+- ➕ **Add tasks** — a floating **+** button opens a modal; only the title is required, the note and date are optional.
+- ✏️ **Edit tasks** — the edit modal opens with the current title, note and date filled in and saves through `update_task.php`.
+- ☑️ **Mark as done** — one click toggles a task between "Jarayonda" and "Bajarilgan"; done tasks are struck through and move to the end.
+- 🗑 **Delete tasks** — after a confirm prompt.
+- 🛡 **Safe by default** — `mysqli` prepared statements, every update/toggle/delete is scoped to the signed-in user, task text is drawn with `textContent` (no HTML injection), server-side validation with `422` answers.
+- 📱 **Responsive** — three columns on desktop, one on phones; card buttons stay visible on touch screens.
 
 ## 📸 Screenshots
 
@@ -49,28 +50,32 @@ The pages are plain PHP files with Bootstrap 5. The task board loads and saves t
 | ![Wrong password](./screenshots/desktop-03-login-wrong-password.webp) | ![Sign up](./screenshots/desktop-04-signup.webp) |
 | **Passwords do not match** | **Username taken** |
 | ![Passwords do not match](./screenshots/desktop-05-signup-password-mismatch.webp) | ![Username taken](./screenshots/desktop-06-signup-username-taken.webp) |
-| **Signed up** | **New account, no tasks yet** |
-| ![Signed up](./screenshots/desktop-07-signup-success.webp) | ![Empty board](./screenshots/desktop-08-empty-task-list.webp) |
-| **Task board** | **Add a task** |
-| ![Task board](./screenshots/desktop-10-task-list.webp) | ![Add task](./screenshots/desktop-11-add-task-modal.webp) |
-| **Task added** | **Edit dialog** |
-| ![Task added](./screenshots/desktop-12-task-added.webp) | ![Edit dialog](./screenshots/desktop-13-edit-task-modal.webp) |
+| **Invalid username** | **Signed up** |
+| ![Invalid username](./screenshots/desktop-07-signup-invalid-username.webp) | ![Signed up](./screenshots/desktop-08-signup-success.webp) |
+| **New account, no tasks yet** | **Task board** |
+| ![Empty board](./screenshots/desktop-09-empty-task-list.webp) | ![Task board](./screenshots/desktop-10-task-list.webp) |
+| **Add a task** | **Task added** |
+| ![Add task](./screenshots/desktop-11-add-task-modal.webp) | ![Task added](./screenshots/desktop-12-task-added.webp) |
+| **Edit a task** | **Task edited** |
+| ![Edit task](./screenshots/desktop-13-edit-task-modal.webp) | ![Task edited](./screenshots/desktop-14-task-edited.webp) |
+| **Marked as done** | |
+| ![Marked as done](./screenshots/desktop-15-task-done.webp) | |
 
 ### 📱 Mobile
 
-| Login | Sign up | Passwords do not match |
-| :---: | :---: | :---: |
-| ![Login](./screenshots/mobile-01-login.webp) | ![Sign up](./screenshots/mobile-04-signup.webp) | ![Mismatch](./screenshots/mobile-05-signup-password-mismatch.webp) |
-| **Task board** | **Add a task** | **Edit dialog** |
-| ![Task board](./screenshots/mobile-10-task-list.webp) | ![Add task](./screenshots/mobile-11-add-task-modal.webp) | ![Edit dialog](./screenshots/mobile-13-edit-task-modal.webp) |
+| Login | Sign up | Passwords do not match | Invalid username |
+| :---: | :---: | :---: | :---: |
+| ![Login](./screenshots/mobile-01-login.webp) | ![Sign up](./screenshots/mobile-04-signup.webp) | ![Mismatch](./screenshots/mobile-05-signup-password-mismatch.webp) | ![Invalid username](./screenshots/mobile-07-signup-invalid-username.webp) |
+| **Task board** | **Edit a task** | **Marked as done** | |
+| ![Task board](./screenshots/mobile-10-task-list.webp) | ![Edit task](./screenshots/mobile-13-edit-task-modal.webp) | ![Done](./screenshots/mobile-15-task-done.webp) | |
 
 ## 🧭 How to Use
 
 1. 📝 Open `/signup/`, enter your full name, a username and the password twice.
 2. 🔑 Or log in at `/login/` with an existing account.
-3. ➕ On the board, press the blue **+** button, fill in the title, note and deadline, then **Saqlash**.
-4. 🗑 Hover a card to show its buttons and press the bin icon to delete the task.
-5. 🚪 Open `/logout/` to end the session.
+3. ➕ On the board, press the blue **+** button, enter a title (note and deadline are optional), then **Saqlash**.
+4. ☑️ Use the card buttons: ✔ marks the task as done (↺ reopens it), ✏️ edits it, 🗑 deletes it. On a computer the buttons appear when you hover a card.
+5. 🚪 Press **Çiqiş** in the top-right corner to log out.
 
 ## 🚀 Getting Started
 
@@ -98,9 +103,13 @@ Open <http://127.0.0.1:8000/> — you will be sent to the login page. Create you
 | `login/` | GET / POST | Login form; POST checks the username and password and answers with JSON |
 | `signup/` | GET / POST | Sign-up form; POST validates, creates the user and logs them in |
 | `logout/` | GET | Destroys the session and redirects to the login page |
-| `get_tasks.php` | GET | JSON list of the current user's tasks |
-| `add_task.php` | POST | Creates a task from `title`, `description`, `deadline` |
-| `delete_task.php` | POST | Deletes task `id` if it belongs to the current user |
+| `get_tasks.php` | GET | `{success, tasks}` — the current user's tasks, open first, then by deadline |
+| `add_task.php` | POST | Creates a task from `title` (required), `description`, `deadline` (`YYYY-MM-DD`) |
+| `update_task.php` | POST | Updates `title`, `description`, `deadline` of task `id` |
+| `toggle_task.php` | POST | Flips `is_completed` of task `id` |
+| `delete_task.php` | POST | Deletes task `id` |
+
+The task endpoints accept form data or a JSON body, answer JSON, and only touch the signed-in user's tasks: `401` for guests, `405` for a wrong method, `404` for a task that is not yours, `422` for invalid input.
 
 ## 🗄 Database
 
@@ -111,22 +120,17 @@ Open <http://127.0.0.1:8000/> — you will be sent to the login page. Create you
 
 It also inserts four sample users and seven sample tasks.
 
-## ⚠️ Known Issues
-
-Found while taking the screenshots above:
-
-- ✏️ The edit dialog opens, but **Saqlash** calls `update_task.php`, which does not exist, so changes are never saved. The deadline field also opens empty.
-- ☑️ Tasks cannot be marked as done from the UI, so every badge stays "Jarayonda".
-- 📱 The edit and delete buttons appear only on mouse hover, so they are hidden on touch screens.
-
 ## 🗂 Structure
 
 ```
 php-task-manager/
 ├── index.php          # task board (cards, add/edit modals, fetch calls)
 ├── config.php         # DB constants + Database class (mysqli prepared statements)
+├── api.php            # shared helpers for the JSON endpoints (session, auth, validation)
 ├── get_tasks.php      # JSON: current user's tasks
 ├── add_task.php       # JSON: create a task
+├── update_task.php    # JSON: edit a task
+├── toggle_task.php    # JSON: mark done / reopen
 ├── delete_task.php    # JSON: delete a task
 ├── login/index.php    # login form + JSON handler
 ├── signup/index.php   # sign-up form + JSON handler
@@ -151,7 +155,7 @@ Ideas and pull requests are welcome:
 2. 💾 Commit your changes: `git commit -m "feat: add my idea"`
 3. 🚀 Push the branch and open a pull request
 
-Good first ideas: task filters (all / open / done), sorting by deadline, a search box.
+Good first ideas: task filters (all / open / done), a search box, overdue highlighting.
 
 ## 📄 License
 

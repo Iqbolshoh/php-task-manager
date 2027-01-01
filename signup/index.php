@@ -1,7 +1,7 @@
 <?php
-session_start();
+session_start(['cookie_httponly' => true, 'cookie_samesite' => 'Lax']);
 
-include "../config.php";
+require_once "../config.php";
 $db = new Database();
 
 if (isset($_SESSION['loggedin']) && $_SESSION['loggedin'] === true) {
@@ -22,6 +22,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'success' => false,
             'title' => '⚠️ Diqqat!',
             'message' => "Iltimos, barça maydonlarni töldiring!"
+        ]);
+        exit;
+    }
+
+    if (mb_strlen($name) > 100) {
+        echo json_encode([
+            'success' => false,
+            'title' => '⚠️ Diqqat!',
+            'message' => "Ism 100 belgidan oşmasin."
+        ]);
+        exit;
+    }
+
+    if (!preg_match('/^[a-z0-9_]{3,50}$/', $username)) {
+        echo json_encode([
+            'success' => false,
+            'title' => '⚠️ Diqqat!',
+            'message' => "Username 3–50 belgi: lotin harflari, raqamlar va _ bölsin."
+        ]);
+        exit;
+    }
+
+    if (strlen($password) < 6) {
+        echo json_encode([
+            'success' => false,
+            'title' => '⚠️ Diqqat!',
+            'message' => "Parol kamida 6 belgidan iborat bölsin."
         ]);
         exit;
     }
@@ -54,6 +81,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     ]);
 
     if ($id) {
+        session_regenerate_id(true);
         $_SESSION['loggedin'] = true;
         $_SESSION['user'] = [
             'id' => $id,
@@ -80,7 +108,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ?>
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
 
 <head>
     <meta charset="UTF-8" />
@@ -189,7 +217,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             showConfirmButton: false,
                             timer: 1500
                         }).then(() => {
-                            window.location.href = './';
+                            window.location.href = '../';
                         });
                     } else {
                         Swal.fire({
